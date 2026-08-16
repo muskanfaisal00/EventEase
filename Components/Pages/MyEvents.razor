@@ -1,0 +1,91 @@
+@page "/my-events"
+@rendermode InteractiveServer
+
+@using EventEase.Models
+@using EventEase.Data
+@inject UserSession Session
+
+<PageTitle>My Events - EventEase</PageTitle>
+
+<div class="my-events-container">
+
+    <h1>My Events</h1>
+
+    @if (!Session.IsLoggedIn)
+    {
+        <div class="not-found">
+            <h2>Please register first</h2>
+
+            <p>
+                You need an account to view your registered events.
+            </p>
+
+            <a href="/register" class="details-btn">
+                Register Now
+            </a>
+        </div>
+    }
+    else if (RegisteredEvents.Count == 0)
+    {
+        <div class="not-found">
+            <h2>No Events Yet</h2>
+
+            <p>
+                You haven't registered for any events yet.
+            </p>
+
+            <a href="/events" class="details-btn">
+                Explore Events
+            </a>
+        </div>
+    }
+    else
+    {
+        <p class="attendance-message">
+            🎉 You are registered for @RegisteredEvents.Count event(s).
+        </p>
+
+        <div class="event-grid">
+
+            @foreach (var eventItem in RegisteredEvents)
+            {
+                <div class="event-card">
+
+                    <div class="event-content">
+
+                        <span class="event-category">
+                            @eventItem.Category
+                        </span>
+
+                        <h2>@eventItem.Title</h2>
+
+                        <p>📅 @eventItem.Date</p>
+
+                        <p>📍 @eventItem.Location</p>
+
+                        <a href="/events/@eventItem.Id"
+                           class="details-btn">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
+
+@code {
+
+    private List<EventItem> RegisteredEvents = new();
+
+    protected override void OnInitialized()
+    {
+        RegisteredEvents = EventData.Events
+            .Where(e => Session.RegisteredEventIds.Contains(e.Id))
+            .ToList();
+    }
+}

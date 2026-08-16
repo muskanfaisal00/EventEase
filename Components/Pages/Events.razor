@@ -1,0 +1,27 @@
+@page "/events"
+
+@using EventEase.Models
+@using EventEase.Data
+
+<PageTitle>Events - EventEase</PageTitle>
+
+<div class="events-page">
+
+    <h1>Upcoming Events</h1>
+
+    <p>Explore our latest events and find something you love.</p>
+
+    <div class="event-grid">
+
+        @foreach (var eventItem in events)
+        {
+            <EventCard @key="eventItem.Id" Event="eventItem" />
+        }
+
+    </div>
+
+</div>
+
+@code {
+    private readonly List<EventItem> events = EventData.Events.ToList();
+}

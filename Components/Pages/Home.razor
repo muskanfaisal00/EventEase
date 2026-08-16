@@ -1,0 +1,55 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using EventEase.Data
+@inject UserSession Session
+
+<PageTitle>EventEase</PageTitle>
+
+<div class="hero">
+
+    @if (Session.IsLoggedIn)
+    {
+        <div class="welcome-message">
+            Welcome, @Session.FullName! 👋
+        </div>
+    }
+
+    <h1>Discover Amazing Events</h1>
+
+    <p>
+        Find exciting events and unforgettable experiences.
+    </p>
+
+    <a href="/events" class="hero-btn">
+        Explore Events
+    </a>
+
+</div>
+
+<div class="categories">
+
+    <h2>Explore Categories</h2>
+
+    <div class="category-grid">
+
+        <div class="category-card">
+            <div class="category-icon">🎵</div>
+            <h3>Music</h3>
+            <p>Discover amazing music events.</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">💻</div>
+            <h3>Technology</h3>
+            <p>Explore exciting tech events.</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">🎨</div>
+            <h3>Art</h3>
+            <p>Explore creative exhibitions.</p>
+        </div>
+
+    </div>
+
+</div>

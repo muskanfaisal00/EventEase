@@ -1,0 +1,42 @@
+@using EventEase.Models
+<div class="event-card">
+
+    <div class="event-icon">
+        @if (Event.Category == "Technology")
+        {
+            <span>💻</span>
+        }
+        else if (Event.Category == "Music")
+        {
+            <span>🎵</span>
+        }
+        else
+        {
+            <span>🎨</span>
+        }
+    </div>
+
+    <div class="event-content">
+
+        <span class="event-category">
+            @Event.Category
+        </span>
+
+        <h2>@Event.Title</h2>
+
+        <p>📅 @Event.Date</p>
+
+        <p>📍 @Event.Location</p>
+
+        <a href="/events/@Event.Id" class="details-btn">
+            View Details
+        </a>
+
+    </div>
+
+</div>
+
+@code {
+    [Parameter]
+    public EventItem Event { get; set; } = new EventItem();
+}
